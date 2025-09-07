@@ -32,3 +32,6 @@ adapters:
     schema: public
     username: postgres
     password: admin123
+logging:
+  level:
+    org.springframework.security: DEBUG
