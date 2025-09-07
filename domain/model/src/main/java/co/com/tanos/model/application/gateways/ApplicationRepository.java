@@ -8,6 +8,6 @@ import java.util.List;
 
 public interface ApplicationRepository {
     public Mono<Application> applicationRegister(Application application);
-
+    public Flux<Application> listarPendientes(int page, int size, String filter);
     public Flux<List<Application>> getAllApplication();
 }

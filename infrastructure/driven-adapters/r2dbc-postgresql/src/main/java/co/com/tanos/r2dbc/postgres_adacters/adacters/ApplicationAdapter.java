@@ -31,6 +31,12 @@ public class ApplicationAdapter extends ReactiveAdapterOperations<Application, A
     }
 
     @Override
+    public Flux<Application> listarPendientes(int page, int size, String filtro) {
+        int offset = page * size;
+        return repository.findPendientes(size, offset)
+                .map(this::toEntity);
+    }
+    @Override
     public Flux<List<Application>> getAllApplication() {
         return null;
     }

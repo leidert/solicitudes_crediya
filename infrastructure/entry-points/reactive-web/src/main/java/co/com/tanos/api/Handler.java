@@ -8,8 +8,10 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.stereotype.Component;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.reactive.function.server.ServerRequest;
 import org.springframework.web.reactive.function.server.ServerResponse;
+import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
 
 @Component
@@ -32,6 +34,17 @@ private final ApplicationUseCase applicationUseCase;
                         .status(HttpStatus.CREATED)
                         .contentType(MediaType.APPLICATION_JSON)
                         .bodyValue(applicationResponse));
+    }
+
+    public Mono<ServerResponse> listarPendientes(ServerRequest request) {
+        int page = Integer.parseInt(request.queryParam("page").orElse("0"));
+        int size = Integer.parseInt(request.queryParam("size").orElse("10"));
+        String filtro = request.queryParam("filtro").orElse("");
+
+        Flux<Application> result = applicationUseCase.ejecutar(page, size, filtro);
+
+        return ServerResponse.ok()
+                .body(result, Application.class);
     }
 
 
